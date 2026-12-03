@@ -1,0 +1,101 @@
+Node.js is a JavaScript runtime environment that allows you to execute JavaScript outside the browser.
+Its used for server side programming- popular use
+
+What is REPL?
+REPL stands for:
+- R – Read
+- E – Evaluate
+- P – Print
+- L – Loop
+It is an interactive environment where you can write JavaScript commands and immediately see their output.
+In simple words: Instead of creating a .js file and running it, you can execute JavaScript directly in your terminal.
+How to enter Node REPL
+Open your VS Code terminal and type:
+node
+You'll see something like:
+Welcome to Node.js
+>
+The > indicates that Node REPL is ready to accept your JavaScript commands.
+
+What is global?
+global is the global object in Node.js.
+It contains variables and functions that are accessible throughout your Node.js environment without importing them.
+
+What is process in Node.js?
+process is a built-in global object that provides information about and control over the currently running Node.js program.
+
+In simple words:
+It tells us things like:
+- Which Node.js version is running?
+- Which operating system are we using?
+- Where is our program running?
+- What command-line arguments were passed?
+- What is the environment configuration?
+You don't need to import it. It's already available globally.
+
+process.argv
+This is particularly useful when building command-line applications.
+argv stands for argument vector.
+It stores the command-line arguments passed when starting a Node.js program.
+
+Index	Meaning
+process.argv[0]	Node executable path
+process.argv[1]	JavaScript file path
+process.argv[2]	First argument
+process.argv[3]	Second argument
+
+Exports:-
+The idea is simple: Instead of writing all your code in one file, you can divide it into multiple files and reuse their functions, variables and objects.
+module.exports specifies what this file makes available to other files.
+We're exporting an object containing two functions.
+function add(a, b) {
+    return a + b;
+}
+function subtract(a, b) {
+    return a - b;
+}
+module.exports = { add, subtract };
+
+in another:-
+const math = require("./math");
+console.log(math.add(10, 5));
+console.log(math.subtract(10, 5));
+
+require() is used to import a module
+
+Instead of importing functions from many different files individually, you export them through one index.js file and import from the directory.
+Folder structure
+Suppose your project looks like this:
+ node-learning
+   math
+      add.js
+      subtract.js
+      index.js
+   app.js
+
+Here, math/index.js will act as the central export file for the math directory.
+
+Now inside math/index.js:
+const add = require("./add");
+const subtract = require("./subtract");
+module.exports = {
+    add,
+    subtract
+};
+
+Now in app.js, which is outside the math directory:
+const math = require("./math");
+console.log(math.add(10, 5));
+console.log(math.subtract(10, 5));
+
+NPM( Node Package Manager ):-
+What is npm?
+npm = Node Package Manager
+It is the default package manager commonly used with Node.js.
+It helps you:
+- Install packages (libraries) written by other developers.
+- Manage dependencies in your project.
+- Run project scripts.
+- Keep track of package versions.
+
+A package is reusable code that you can install into your project. jaise reactjs
