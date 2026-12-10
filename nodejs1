@@ -99,3 +99,172 @@ It helps you:
 - Keep track of package versions.
 
 A package is reusable code that you can install into your project. jaise reactjs
+
+#npm init
+npm init is used to initialize a new Node.js project. It creates a package.json file in your project directory.
+After running it, npm asks you a series of questions:
+- package name
+- version
+- description
+- entry point (usually index.js)
+- test command
+- git repository
+- keywords
+- author
+- license
+Once completed, it creates:
+my-project/
+    └── package.json
+
+If you clone someone else's Node.js project from GitHub and it contains a package.json file but no node_modules folder, 
+which command would you run to install all its dependencies?
+- write npm install
+
+Global installation – npm install -g
+Installs a package globally on your computer.
+npm link:-
+Creates a symbolic link (symlink) to a local package instead of installing a separate copy.
+
+Library
+A library is a collection of reusable functions and tools that you can call whenever you need them.
+You are in control. You call the library.
+Example: React (commonly described as a UI library).
+
+Framework
+A framework provides a structure and rules for building an application.
+The framework controls the flow. It calls your code when required.
+Example: Express.js (a lightweight framework).
+
+Express.js is a web framework built on top of Node.js that makes creating web servers and APIs much easier.
+Remember:
+- JavaScript → Programming language.
+- Node.js → Runtime environment that executes JavaScript outside the browser.
+- Express.js → Framework that simplifies backend development.
+
+
+
+
+
+
+EJS:-
+1. What is EJS?
+EJS is a templating engine that lets us embed JavaScript code inside HTML.
+Suppose you want to display a user's name on a webpage.
+Without EJS, you might have to manually construct HTML using JavaScript.
+With EJS, you can write:
+<h1>Welcome <%= username %></h1>
+And dynamically insert the username.
+In simple words: EJS allows your backend to send dynamically generated HTML to the browser.
+
+2. Installing EJS
+Inside your Express project:
+npm install ejs
+npm install express
+nodemon should be installed globally
+Create a folder named views. Express uses this folder by default for EJS templates.
+
+3. Connecting EJS with Express
+In index.js:
+
+import express from "express";
+const app = express();
+// Set EJS as the view engine
+app.set("view engine", "ejs");
+app.get("/", (req, res) => {
+    res.render("index");
+});
+app.listen(3000, () => {
+    console.log("Server running");
+});
+
+#app.set("view engine", "ejs");
+Tells Express that we are using EJS as our templating engine.
+
+#res.render("index");
+Tells Express to:
+1. Find index.ejs inside the views folder.
+2. Process the EJS code.
+3. Generate HTML.
+4. Send that HTML to the browser.
+
+render is used for sending files
+
+If we run index from otside directory then it will not be able to find path to views folder, we need to hardcode and specify that.
+const path=require("path");
+app.set("views", path.join(__dirname, "/views"));
+
+#Interpolation Syntax:-
+In EJS, interpolation syntax means inserting dynamic JavaScript values into HTML templates.
+1. <%= %> — Escaped output
+Used to display the value of a variable.
+<h1>Hello <%= name %></h1>
+If:
+const name = "Shourya";
+Output:
+<h1>Hello Shourya</h1>
+
+2.<% %> — Scriptlet
+Used to execute JavaScript code without directly displaying its result.
+Example:
+<% if (age >= 18) { %>
+    <h1>Adult</h1>
+<% } else { %>
+    <h1>Minor</h1>
+<% } %>
+
+You can use it for:
+- Conditions
+- Loops
+- Variable declarations
+- Other JavaScript statements
+
+3.<%- %> — Unescaped output
+Used when you want to render raw HTML.
+<h1>Welcome</h1>
+<%- content %>
+If:
+const content = "<h2>Hello World</h2>";
+Output: A rendered heading saying Hello World.
+
+
+#Passing data to ejs
+1. Passing an object from Express to EJS
+Suppose we have a student object.
+
+index.js
+import express from "express";
+const app = express();
+app.set("view engine", "ejs");
+app.get("/", (req, res) => {
+    const student = {
+        name: "Shourya",
+        age: 20,
+        branch: "CSE",
+        college: "BIT Mesra"
+    };
+    res.render("index", { student });
+});
+app.listen(3000);
+
+2. Accessing object properties in EJS
+Create views/index.ejs.
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Student Details</h1>
+    <h2>Name: <%= student.name %></h2>
+    <h2>Age: <%= student.age %></h2>
+    <h2>Branch: <%= student.branch %></h2>
+    <h2>College: <%= student.college %></h2>
+</body>
+</html>
+
+Output:
+Student Details
+Name: Shourya
+Age: 20
+Branch: CSE
+College: BIT Mesra
+
+The important thing is that EJS can access object properties using normal JavaScript dot notation.
+
