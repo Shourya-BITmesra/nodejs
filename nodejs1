@@ -268,3 +268,120 @@ College: BIT Mesra
 
 The important thing is that EJS can access object properties using normal JavaScript dot notation.
 
+We require data in json format for forwarding to ejs:
+app.get("/ig/:username",(req, res)=>{
+    let {username}=req.params;
+    let insdata=require("./data.json");
+    let data=insdata[username];
+    res.render("insta.ejs", { data });
+}
+
+
+Static files are files that the server sends to the browser without dynamically generating their contents
+for each request.
+Examples:
+- CSS files – styling
+- JavaScript files – frontend interactions
+- Images – PNG, JPG, SVG
+- Fonts – TTF, WOFF
+
+ejsdir me public folder bnega- usee me static files rakha jayega
+app.use(express.static(path.join(__dirname, "public")));
+How will Express know where style.css is located?
+That's where express.static() comes in.
+express.static()
+Express provides built-in middleware called express.static().
+
+how do we link in ejs?
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <h1>Hello World!</h1>
+    <script src="/js/script.js"></script>
+</body>
+</html>
+
+this also:-
+<link rel="stylesheet" href="/css/style.css">
+
+
+Why do we need includes?
+Without includes, you'd have to write the navbar and footer in all 5 files. That's repetitive!
+Instead, we create separate reusable EJS files called partials.
+include ko use karne ke liye includes folder bnega inside views
+usme sab ejs store hota hai isliye
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home Page</title>
+</head>
+<body>
+    <%- include("includes/navbar.ejs") %>
+    <h1>Welcome to my website!</h1>
+    <%- include("includes/footer.ejs") %>
+</body>
+</html>
+
+Now we're getting into one of the most important concepts in backend development: 
+GET and POST requests in Express.js.
+These are HTTP methods. They define what the client (browser/frontend) wants to do with the server.
+Let's understand them practically.
+1. What is an HTTP request?
+Suppose you open a website and submit a login form.
+Two things happen:
+    1. Your browser sends a request to the server.
+    2. The server processes that request and sends a response.
+HTTP methods tell the server the intention behind the request.
+The two methods we'll focus on:
+- GET: Request data from the server.
+- POST: Send data to the server.
+
+2. GET request
+A GET request is used to retrieve data from the server.
+Example: You visit a website's homepage.
+
+In Express:
+app.get("/", (req, res) => {
+    res.send("Welcome to my website!");
+});
+Here:
+- app.get() defines a GET route.
+- / is the route path.
+- req contains information about the incoming request.
+- res is used to send the response.
+When someone visits http://localhost:3000/, Express executes this callback.
+
+Other examples:
+app.get("/about", (req, res) => {
+    res.send("About page");
+});
+app.get("/users", (req, res) => {
+    res.send("List of users");
+});
+
+Full practical example:-
+const express=require("express");
+const app=express();
+
+let port=3000;
+
+app.use(express.urlencoded({extended:true}));          //ye dono middlewares hai 
+app.use(express.json());
+app.listen(port,()=>{
+    console.log(`The port ${port} is listening.`);
+});
+app.get("/register", (req, res)=>{
+    let {username, password}=req.query;                //get me req.query se access krte hai
+    res.send(`standard GET response, Welcome ${username}`);
+});
+app.post("/register",(req,res)=>{
+    console.log(req.body);                             //post me req.body se access krte hai, middlewares likh lena
+    res.send("standard POST response");
+});
+
